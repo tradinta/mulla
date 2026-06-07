@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elite Spins &amp; Goods | Mulla Demo Merchant</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #090e0d;
+      --surface: #101716;
+      --border: #212c2a;
+      --primary: #3d8f85;
+      --primary-hover: #4ea89c;
+      --accent: #dca34f;
+      --on-background: #e6f0ed;
+      --on-surface-variant: #97a8a4;
+      --success: #3abf80;
+      --danger: #e25c5c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--on-background);
+      font-family: 'Outfit', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: rgba(16, 23, 22, 0.7);
+      backdrop-filter: blur(12px);
+      border-b: 1px solid var(--border);
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: bold;
+      color: var(--bg);
+      font-size: 20px;
+    }
+
+    .logo-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-badge {
+      font-size: 9px;
+      background: var(--accent);
+      color: var(--bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .header-user {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .user-input-group {
+      display: flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+    }
+
+    .user-input-group span {
+      color: var(--on-surface-variant);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+    }
+
+    .user-input-group input {
+      background: transparent;
+      border: none;
+      color: var(--on-background);
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      outline: none;
+      padding-left: 4px;
+      width: 120px;
+      font-weight: bold;
+    }
+
+    .balance-badge {
+      background: rgba(61, 143, 133, 0.15);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .main-container {
+      max-w: 1200px;
+      margin: 40px auto;
+      padding: 0 24px;
+      width: 100%;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 32px;
+    }
+
+    @media (max-width: 900px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 32px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .alert {
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .alert-success {
+      background: rgba(58, 191, 128, 0.1);
+      border: 1px solid var(--success);
+      color: var(--success);
+    }
+
+    .alert-danger {
+      background: rgba(226, 92, 92, 0.1);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+    }
+
+    .alert-close {
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    /* Grid for Shop Items */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .shop-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .shop-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .shop-item-icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    .shop-item-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .shop-item-desc {
+      font-size: 12px;
+      color: var(--on-surface-variant);
+      margin-bottom: 16px;
+      min-height: 36px;
+    }
+
+    .shop-item-price {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      font-family: 'Outfit', sans-serif;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--on-background);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--on-surface-variant);
+    }
+
+    /* Gambling Styles */
+    .gamble-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .bet-selector {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      color: var(--on-background);
+      outline: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .gamble-choices {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .choice-btn {
+      flex: 1;
+      padding: 16px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: rgba(255, 255, 255, 0.01);
+      color: var(--on-background);
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .choice-btn.active {
+      border-color: var(--accent);
+      background: rgba(220, 163, 79, 0.1);
+      color: var(--accent);
+    }
+
+    .dice-spinner-container {
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .dice-val {
+      font-size: 48px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      color: var(--accent);
+      animation: pulse 1.5s infinite;
+    }
+
+    .dice-val.spinning {
+      animation: spin 0.1s infinite linear;
+    }
+
+    /* Cash Desk */
+    .cash-desk-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .cash-tab {
+      padding: 12px 24px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      border-bottom: 2px solid transparent;
+    }
+
+    .cash-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .cash-form {
+      display: none;
+    }
+
+    .cash-form.active {
+      display: block;
+    }
+
+    .input-label {
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--on-surface-variant);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .input-field {
+      width: 100%;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      color: var(--on-background);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: bold;
+      font-size: 16px;
+      outline: none;
+      margin-bottom: 20px;
+    }
+
+    .input-field:focus {
+      border-color: var(--primary);
+    }
+
+    /* Logs list */
+    .log-list {
+      max-height: 250px;
+      overflow-y: auto;
+      font-size: 13px;
+    }
+
+    .log-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .log-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .log-type {
+      font-weight: bold;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .log-type.deposit { color: var(--success); }
+    .log-type.withdrawal { color: var(--accent); }
+    .log-type.gamble { color: var(--primary); }
+    .log-type.purchase { color: var(--on-background); }
+
+    .log-detail {
+      color: var(--on-surface-variant);
+    }
+
+    .log-amount {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+    }
+
+    .log-amount.win { color: var(--success); }
+    .log-amount.loss { color: var(--danger); }
+
+    /* Settings Gear */
+    .settings-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+      z-index: 999;
+    }
+
+    .settings-btn:hover {
+      color: var(--on-background);
+      border-color: var(--primary);
+    }
+
+    /* Settings Overlay */
+    .settings-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .settings-overlay.active {
+      display: flex;
+    }
+
+    .settings-content {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 500px;
+      border-radius: 16px;
+      padding: 32px;
+      position: relative;
+    }
+
+    .settings-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: transparent;
+      border: none;
+      color: var(--on-surface-variant);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <div class="logo-icon">🎰</div>
+      <div class="logo-text">Elite Casino &amp; Goods</div>
+      <span class="logo-badge">Mulla Merchant Demo</span>
+    </div>
+    
+    <div class="header-user">
+      <div class="user-input-group">
+        <span>@</span>
+        <input type="text" id="mullaUsername" value="johndoe" placeholder="mulla_username" onchange="loadUserState()">
+      </div>
+      <div class="balance-badge" id="casinoBalanceDisplay">Chips: $100.00</div>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <!-- Left Column: Shop & Gambling -->
+    <div>
+      
+      <!-- Notifications Alert Banner -->
+      <div id="alertBanner" style="display: none;"></div>
+
+      <!-- Shop Card -->
+      <div class="card">
+        <div class="card-title">
+          <span>🛍️ E-Commerce Shop</span>
+          <span style="font-size: 11px; font-weight: normal; color: var(--on-surface-variant)">Direct Checkout Redirection</span>
+        </div>
+        <div class="shop-grid">
+          <div class="shop-item">
+            <div class="shop-item-icon">🍀</div>
+            <div class="shop-item-name">Lucky token</div>
+            <div class="shop-item-desc">Supposedly brings good fortune when gambling. Placebo included.</div>
+            <div class="shop-item-price">$5.00</div>
+            <button class="btn btn-primary" onclick="buyItem('Lucky token', 5.00)">Buy via Mulla</button>
+          </div>
+
+          <div class="shop-item">
+            <div class="shop-item-icon">📦</div>
+            <div class="shop-item-name">Mystery Lootbox</div>
+            <div class="shop-item-desc">A chest with random digital items and custom casino graphics.</div>
+            <div class="shop-item-price">$20.00</div>
+            <button class="btn btn-primary" onclick="buyItem('Mystery Lootbox', 20.00)">Buy via Mulla</button>
+          </div>
+
+          <div class="shop-item">
+            <div class="shop-item-icon">🎟️</div>
+            <div class="shop-item-name">Grand Jackpot Ticket</div>
+            <div class="shop-item-desc">Special access ticket to the high rollers leaderboard draw.</div>
+            <div class="shop-item-price">$100.00</div>
+            <button class="btn btn-primary" onclick="buyItem('Grand Jackpot Ticket', 100.00)">Buy via Mulla</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Casino Gambling Card -->
+      <div class="card">
+        <div class="card-title">
+          <span>🎲 High-Low Casino Dice</span>
+          <span style="font-size: 11px; font-weight: normal; color: var(--on-surface-variant)">Uses in-game balance</span>
+        </div>
+        
+        <div class="gamble-controls">
+          <div>
+            <label class="input-label">Bet Amount ($)</label>
+            <select class="bet-selector" id="betAmount" style="width: 100%;">
+              <option value="5">$5.00</option>
+              <option value="10" selected>$10.00</option>
+              <option value="25">$25.00</option>
+              <option value="50">$50.00</option>
+              <option value="100">$100.00</option>
+            </select>
+          </div>
+          <div>
+            <label class="input-label">Select Target Outcome</label>
+            <div class="gamble-choices" style="margin-bottom: 0;">
+              <div class="choice-btn active" id="btnLow" onclick="selectChoice('low')">Low (1-50)</div>
+              <div class="choice-btn" id="btnHigh" onclick="selectChoice('high')">High (51-100)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dice-spinner-container">
+          <div class="dice-val" id="diceDisplay">Roll To Spin</div>
+        </div>
+
+        <button class="btn btn-primary" id="rollBtn" style="padding: 16px; font-size: 16px;" onclick="playGamble()">
+          Place Bet &amp; Roll Dice (2x Win Payout)
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Right Column: Cashier & Logs -->
+    <div>
+      
+      <!-- Cash Desk Card -->
+      <div class="card">
+        <div class="card-title">💵 Mulla Cashier Desk</div>
+        
+        <div class="cash-desk-tabs">
+          <div class="cash-tab active" id="tabDeposit" onclick="setCashTab('deposit')">Deposit</div>
+          <div class="cash-tab" id="tabWithdraw" onclick="setCashTab('withdraw')">Withdraw</div>
+        </div>
+
+        <!-- Deposit Form -->
+        <div class="cash-form active" id="formDeposit">
+          <p style="font-size: 12px; color: var(--on-surface-variant); margin-bottom: 16px;">
+            Load funds from your Mulla Wallet directly into your casino account.
+          </p>
+          <label class="input-label">Amount (USD)</label>
+          <input type="number" class="input-field" id="depositAmount" value="50" min="5" step="5">
+          <button class="btn btn-primary" onclick="initiateDeposit()">Deposit via Mulla</button>
+        </div>
+
+        <!-- Withdraw Form -->
+        <div class="cash-form" id="formWithdraw">
+          <p style="font-size: 12px; color: var(--on-surface-variant); margin-bottom: 16px;">
+            Transfer your casino chip balance directly back to your Mulla Wallet account.
+          </p>
+          <label class="input-label">Withdraw Amount (USD)</label>
+          <input type="number" class="input-field" id="withdrawAmount" value="50" min="1" step="5">
+          <button class="btn btn-primary" onclick="initiateWithdrawal()" style="background: var(--accent); color: var(--bg);">
+            Withdraw to Mulla Wallet
+          </button>
+        </div>
+      </div>
+
+      <!-- Recent Transactions/Rolls Log -->
+      <div class="card">
+        <div class="card-title">📜 Activity Logs</div>
+        <div class="log-list" id="activityLogs">
+          <!-- Populated dynamically -->
+          <div style="text-align: center; color: var(--on-surface-variant); padding: 20px 0;">
+            No activities recorded yet.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Settings Button -->
+  <div class="settings-btn" onclick="toggleSettings(true)">⚙️</div>
+
+  <!-- Settings Overlay -->
+  <div class="settings-overlay" id="settingsOverlay">
+    <div class="settings-content">
+      <button class="settings-close" onclick="toggleSettings(false)">&times;</button>
+      <h3 class="card-title">Mulla Integration Settings</h3>
+      <p style="font-size: 12px; color: var(--on-surface-variant); margin-bottom: 24px;">
+        Configure the API Keys the test merchant site will use to talk to Mulla.
+      </p>
+
+      <div id="keyDiscoveryAlert" style="margin-bottom: 20px; font-size: 12px; color: var(--success); background: rgba(58, 191, 128, 0.1); border: 1px solid var(--success); padding: 12px; border-radius: 8px;">
+        🔍 Key discovery scanning complete. Keys loaded from database.
+      </div>
+
+      <label class="input-label">Public Key (pk_test_...)</label>
+      <input type="text" class="input-field" id="settingsPubKey" placeholder="pk_test_...">
+
+      <label class="input-label">Secret Key (sk_test_...)</label>
+      <input type="text" class="input-field" id="settingsSecKey" placeholder="sk_test_...">
+
+      <div style="display: flex; gap: 12px;">
+        <button class="btn btn-outline" style="flex: 1;" onclick="toggleSettings(false)">Cancel</button>
+        <button class="btn btn-primary" style="flex: 1;" onclick="saveSettings()">Save Configuration</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let activeChoice = 'low';
+    let currentBalance = 100.00;
+    const expressHost = 'http://localhost:4000';
+
+    // Parse URL parameters for notifications
+    window.onload = function() {
+      const params = new URLSearchParams(window.location.search);
+      const usernameParam = params.get('username');
+      const status = params.get('status');
+      const item = params.get('item');
+      const amount = params.get('amount');
+      const reason = params.get('reason');
+      const message = params.get('message');
+
+      if (usernameParam) {
+        document.getElementById('mullaUsername').value = usernameParam;
+      }
+
+      if (status) {
+        let text = "";
+        let isSuccess = true;
+        
+        if (status === 'deposit_success') {
+          text = `🎉 <strong>Deposit Successful!</strong> Added <strong>$${amount}</strong> to your casino balance.`;
+        } else if (status === 'purchase_success') {
+          text = `🛍️ <strong>Store Purchase Confirmed!</strong> Item: <strong>"${item}"</strong> successfully bought.`;
+        } else if (status === 'failed') {
+          isSuccess = false;
+          text = `❌ <strong>Payment Cancelled or Declined.</strong> Reason: ${reason ? reason.replace(/_/g, ' ') : 'user canceled'}.`;
+        } else if (status === 'error') {
+          isSuccess = false;
+          text = `⚠️ <strong>Transaction Error:</strong> ${message || 'Something went wrong.'}`;
+        }
+
+        showNotification(text, isSuccess);
+        
+        // Clean URL query parameters
+        window.history.replaceState({}, document.title, window.location.pathname + `?username=${document.getElementById('mullaUsername').value}`);
+      }
+
+      // Fetch config & user state
+      fetchConfig();
+      loadUserState();
+    }
+
+    function showNotification(text, isSuccess) {
+      const banner = document.getElementById('alertBanner');
+      banner.style.display = 'flex';
+      banner.className = `alert ${isSuccess ? 'alert-success' : 'alert-danger'}`;
+      banner.innerHTML = `
+        <span>${text}</span>
+        <button class="alert-close" onclick="document.getElementById('alertBanner').style.display='none'">&times;</button>
+      `;
+    }
+
+    // Config settings
+    async function fetchConfig() {
+      try {
+        const res = await fetch(`${expressHost}/api/config`);
+        const data = await res.json();
+        
+        document.getElementById('settingsPubKey').value = data.publicKey || '';
+        if (data.keysConfigured) {
+          document.getElementById('settingsSecKey').value = '•••••••••••••••••••••••••••••';
+          document.getElementById('keyDiscoveryAlert').innerHTML = `🔍 Connected as merchant <strong>@${data.merchantUsername || 'mulla_merchant'}</strong>`;
+        } else {
+          document.getElementById('keyDiscoveryAlert').innerHTML = `⚠️ No Mulla credentials configured. Fill them out below or roll keys in Business Suite.`;
+          document.getElementById('keyDiscoveryAlert').style.borderColor = 'var(--accent)';
+          document.getElementById('keyDiscoveryAlert').style.color = 'var(--accent)';
+          document.getElementById('keyDiscoveryAlert').style.background = 'rgba(220, 163, 79, 0.1)';
+        }
+      } catch (err) {
+        console.error("Config fetch failed:", err);
+      }
+    }
+
+    async function saveSettings() {
+      const pub = document.getElementById('settingsPubKey').value;
+      const sec = document.getElementById('settingsSecKey').value;
+
+      try {
+        const res = await fetch(`${expressHost}/api/config`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ publicKey: pub, secretKey: sec })
+        });
+        const data = await res.json();
+        if (data.success) {
+          alert("Integration keys updated successfully!");
+          toggleSettings(false);
+          fetchConfig();
+        } else {
+          alert("Error: " + data.error);
+        }
+      } catch (err) {
+        alert("Failed to save keys: " + err.message);
+      }
+    }
+
+    // Tab cashier switcher
+    function setCashTab(tab) {
+      document.getElementById('tabDeposit').className = `cash-tab ${tab === 'deposit' ? 'active' : ''}`;
+      document.getElementById('tabWithdraw').className = `cash-tab ${tab === 'withdraw' ? 'active' : ''}`;
+      document.getElementById('formDeposit').className = `cash-form ${tab === 'deposit' ? 'active' : ''}`;
+      document.getElementById('formWithdraw').className = `cash-form ${tab === 'withdraw' ? 'active' : ''}`;
+    }
+
+    // Dice choices
+    function selectChoice(choice) {
+      activeChoice = choice;
+      document.getElementById('btnLow').className = `choice-btn ${choice === 'low' ? 'active' : ''}`;
+      document.getElementById('btnHigh').className = `choice-btn ${choice === 'high' ? 'active' : ''}`;
+    }
+
+    // Toggle Settings modal
+    function toggleSettings(show) {
+      document.getElementById('settingsOverlay').className = `settings-overlay ${show ? 'active' : ''}`;
+    }
+
+    // Fetch Casino Balance & Logs
+    async function loadUserState() {
+      const username = document.getElementById('mullaUsername').value.trim();
+      if (!username) return;
+
+      try {
+        const res = await fetch(`${expressHost}/api/user-state?username=${username}`);
+        const data = await res.json();
+        
+        currentBalance = data.balance;
+        document.getElementById('casinoBalanceDisplay').innerText = `Chips: $${currentBalance.toFixed(2)}`;
+        
+        // Populate logs
+        const logList = document.getElementById('activityLogs');
+        if (data.history.length === 0) {
+          logList.innerHTML = `<div style="text-align: center; color: var(--on-surface-variant); padding: 20px 0;">No activities recorded yet.</div>`;
+          return;
+        }
+
+        logList.innerHTML = data.history.map(log => {
+          let badgeClass = 'purchase';
+          if (log.type === 'Deposit') badgeClass = 'deposit';
+          if (log.type === 'Withdrawal') badgeClass = 'withdrawal';
+          if (log.type === 'Gamble') badgeClass = 'gamble';
+
+          let amtDisplay = `$${log.amount.toFixed(2)}`;
+          let amtClass = '';
+          if (log.type === 'Gamble') {
+            if (log.success) {
+              amtDisplay = `+$${log.amount.toFixed(2)}`;
+              amtClass = 'win';
+            } else {
+              amtDisplay = `-$${log.amount.toFixed(2)}`;
+              amtClass = 'loss';
+            }
+          } else if (log.type === 'Deposit') {
+            amtDisplay = `+$${log.amount.toFixed(2)}`;
+            amtClass = 'win';
+          } else if (log.type === 'Withdrawal') {
+            amtDisplay = `-$${log.amount.toFixed(2)}`;
+            amtClass = 'loss';
+          }
+
+          return `
+            <div class="log-row">
+              <div class="log-left">
+                <span class="log-type ${badgeClass}">${log.type}</span>
+                <span class="log-detail">${log.detail}</span>
+              </div>
+              <div class="log-amount ${amtClass}">${amtDisplay}</div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        console.error("Failed to load user state:", err);
+      }
+    }
+
+    // direct item buy
+    async function buyItem(itemName, price) {
+      const username = document.getElementById('mullaUsername').value.trim();
+      if (!username) {
+        alert("Please enter your target Mulla Username in the top header!");
+        return;
+      }
+
+      try {
+        const res = await fetch(`${expressHost}/api/buy-item`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, itemName, itemPrice: price, currency: 'USD' })
+        });
+        const data = await res.json();
+        if (res.ok && data.url) {
+          window.location.href = data.url;
+        } else {
+          alert(data.error || "Failed to create buy session.");
+        }
+      } catch (err) {
+        alert("Error connecting to merchant server: " + err.message);
+      }
+    }
+
+    // casino chips deposit
+    async function initiateDeposit() {
+      const username = document.getElementById('mullaUsername').value.trim();
+      const amount = document.getElementById('depositAmount').value;
+
+      if (!username) {
+        alert("Please enter your target Mulla Username in the top header!");
+        return;
+      }
+      if (!amount || amount <= 0) {
+        alert("Enter a valid positive deposit amount.");
+        return;
+      }
+
+      try {
+        const res = await fetch(`${expressHost}/api/deposit`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, amount, currency: 'USD' })
+        });
+        const data = await res.json();
+        if (res.ok && data.url) {
+          window.location.href = data.url;
+        } else {
+          alert(data.error || "Failed to create deposit session.");
+        }
+      } catch (err) {
+        alert("Error connecting to merchant server: " + err.message);
+      }
+    }
+
+    // casino gamble play
+    async function playGamble() {
+      const username = document.getElementById('mullaUsername').value.trim();
+      const betAmount = document.getElementById('betAmount').value;
+
+      if (!username) {
+        alert("Please enter your target Mulla Username in the top header!");
+        return;
+      }
+      if (currentBalance < Number(betAmount)) {
+        alert("Insufficient chips. Use the cashier to deposit via Mulla!");
+        return;
+      }
+
+      const rollBtn = document.getElementById('rollBtn');
+      const diceDisplay = document.getElementById('diceDisplay');
+      
+      rollBtn.disabled = true;
+      diceDisplay.innerText = "ROLLING...";
+      diceDisplay.className = "dice-val spinning";
+
+      setTimeout(async () => {
+        try {
+          const res = await fetch(`${expressHost}/api/gamble`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, betAmount, selection: activeChoice })
+          });
+          const data = await res.json();
+          
+          diceDisplay.className = "dice-val";
+          rollBtn.disabled = false;
+
+          if (res.ok) {
+            diceDisplay.innerText = `${data.roll} (${data.result})`;
+            if (data.win) {
+              diceDisplay.style.color = 'var(--success)';
+            } else {
+              diceDisplay.style.color = 'var(--danger)';
+            }
+            loadUserState();
+          } else {
+            diceDisplay.innerText = "ERROR";
+            diceDisplay.style.color = 'var(--danger)';
+            alert(data.error || "Gamble spin failed.");
+          }
+        } catch (err) {
+          rollBtn.disabled = false;
+          diceDisplay.innerText = "ERROR";
+          alert("Network error: " + err.message);
+        }
+      }, 1000);
+    }
+
+    // withdraw funds back to mulla
+    async function initiateWithdrawal() {
+      const username = document.getElementById('mullaUsername').value.trim();
+      const amount = document.getElementById('withdrawAmount').value;
+
+      if (!username) {
+        alert("Please enter your target Mulla Username in the top header!");
+        return;
+      }
+      if (!amount || amount <= 0) {
+        alert("Enter a valid positive amount to withdraw.");
+        return;
+      }
+      if (currentBalance < Number(amount)) {
+        alert("Insufficient chip balance for withdrawal.");
+        return;
+      }
+
+      const withdrawButton = document.querySelector('#formWithdraw button');
+      withdrawButton.disabled = true;
+      withdrawButton.innerText = "Processing Ledger payout...";
+
+      try {
+        const res = await fetch(`${expressHost}/api/withdraw`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, amount, currency: 'USD' })
+        });
+        const data = await res.json();
+        
+        withdrawButton.disabled = false;
+        withdrawButton.innerText = "Withdraw to Mulla Wallet";
+
+        if (res.ok && data.success) {
+          alert(`💸 Payout Successful! Sent $${amount} from casino directly back to Mulla wallet @${username}.`);
+          loadUserState();
+        } else {
+          alert("Withdrawal Failed: " + (data.error || "Payout rejected."));
+        }
+      } catch (err) {
+        withdrawButton.disabled = false;
+        withdrawButton.innerText = "Withdraw to Mulla Wallet";
+        alert("Error connecting to merchant cashier: " + err.message);
+      }
+    }
+  </script>
+</body>
+</html>

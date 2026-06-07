@@ -1,0 +1,25 @@
+{
+  "name": "mulla-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "npm@10.8.2",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "clean": "turbo clean"
+  },
+  "devDependencies": {
+    "kysely": "0.28.17",
+    "turbo": "^2.0.4"
+  },
+  "overrides": {
+    "kysely": "0.28.17"
+  },
+  "dependencies": {
+    "socket.io-client": "^4.8.3"
+  }
+}

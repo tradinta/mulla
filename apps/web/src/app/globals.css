@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Human-Centric Connection Palette - Style Guide Aligned */
+  --bg-0: #f9f8f6; /* Neutral background surface */
+  --bg-1: #efeeec; /* Neutral surface-container */
+  --bg-2: #e9e8e6; /* Neutral container-high */
+  --bg-3: # dadad8; /* Neutral container-highest / border */
+  --bg-hover: #e3e2e0;
+
+  --accent-1: #134e48; /* Primary - Deep Teal */
+  --accent-2: #e67e22; /* Secondary - Warm Orange / Amber */
+  --green: #27ae60;    /* Tertiary - Vibrant Green */
+  --red: #c0392b;      /* Emergency Red */
+
+  --accent-wash: #e8f3f1; /* Light teal wash for selection backdrops */
+  --accent-glow: rgba(19, 78, 72, 0.06);
+
+  --text-0: #1a1c1b; /* on-surface text */
+  --text-1: #404947; /* text-secondary */
+  --text-2: #707977; /* text-tertiary / outline */
+
+  --border: #dadad8; /* Outlines & dividers */
+
+  /* Shapes & Roundedness */
+  --radius-sm: 4px;
+  --radius: 8px;        /* Button/input standard rounding (moderate) */
+  --radius-md: 12px;
+  --radius-lg: 16px;    /* Cards & Modals rounding */
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-sans); background: var(--bg-0); color: var(--text-0); min-height: 100vh; }
+button { background: none; border: none; cursor: pointer; color: inherit; font: inherit; outline: none; }
+input, select, textarea { background: none; border: none; color: inherit; font: inherit; outline: none; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: var(--bg-2); border-radius: var(--radius); }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes scaleIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.fade-in { animation: fadeIn 0.25s ease forwards; }
+.slide-up { animation: slideUp 0.35s cubic-bezier(0.16,1,0.3,1) forwards; }
+.scale-in { animation: scaleIn 0.25s cubic-bezier(0.34,1.56,0.64,1) forwards; }

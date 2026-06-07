@@ -1,0 +1,135 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  emailVerified Boolean
+  image         String?
+  createdAt     DateTime
+  updatedAt     DateTime
+  username      String    @unique
+  balance       Decimal   @default(0.0)
+  savings       Decimal   @default(0.0)
+  balanceUSD    Decimal   @default(0.0)
+  savingsUSD    Decimal   @default(0.0)
+  role          String    @default("user") // "admin" or "user"
+  isSuspended   Boolean   @default(false)
+  restrictions  String    @default("")
+  overdraftLimit Decimal   @default(0.0)
+  sessions      Session[]
+  accounts      Account[]
+  businessProfile BusinessProfile?
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime
+  updatedAt DateTime
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime
+  updatedAt             DateTime
+
+  @@map("account")
+}
+
+model Verification {
+  id         String    @id
+  identifier String
+  value      String
+  createdAt  DateTime?
+  updatedAt  DateTime?
+
+  @@map("verification")
+}
+
+model Transaction {
+  id               String   @id @default(uuid())
+  refNumber        String?  @unique
+  type             String
+  senderUsername   String
+  receiverUsername String
+  amount           Decimal  @default(0.0)
+  fee              Decimal  @default(0.0)
+  currency         String   @default("KES")
+  status           String
+  note             String?
+  createdAt        DateTime @default(now())
+  metadata         String?
+
+  @@map("transaction")
+}
+
+model BusinessProfile {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyName String
+  description String
+  logoUrl     String?
+  apiKeyPub   String   @unique
+  apiKeySec   String   @unique
+  tillNumber  String?  @unique
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("business_profile")
+}
+
+model CheckoutSession {
+  id                 String   @id @default(cuid())
+  merchantId         String
+  amount             Decimal
+  currency           String   @default("KES")
+  productName        String
+  productDescription String?
+  successUrl         String
+  cancelUrl          String
+  status             String   @default("pending") // "pending", "succeeded", "failed", "canceled"
+  customerId         String?
+  transactionId      String?
+  failureReason      String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@map("checkout_session")
+}
+
+model SystemSetting {
+  key   String @id
+  value String
+
+  @@map("system_setting")
+}
